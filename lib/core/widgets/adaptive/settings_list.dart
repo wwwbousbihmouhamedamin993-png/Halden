@@ -24,21 +24,20 @@ class SettingsSection extends StatelessWidget {
     final footerText = footer == null ? null : Text(footer!, style: context.text.bodySmall);
 
     if (context.useGlass) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Insets.md),
-        child: GlassGroupedSection(
-          surfaceStyle: GlassSurfaceStyle.solid,
-          color: c.surface,
-          header: header,
-          footer: footerText,
-          dividerIndent: 60,
-          children: [for (final t in children) t._glass(context)],
-        ),
+      // Aligned to the page gutter, like every other card on the page.
+      return GlassGroupedSection(
+        surfaceStyle: GlassSurfaceStyle.solid,
+        color: c.surface,
+        margin: const EdgeInsets.symmetric(horizontal: Insets.gutter, vertical: 6),
+        header: header,
+        footer: footerText,
+        dividerIndent: 60,
+        children: [for (final t in children) t._glass(context)],
       );
     }
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: Insets.md),
+      padding: const EdgeInsets.symmetric(horizontal: Insets.gutter),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

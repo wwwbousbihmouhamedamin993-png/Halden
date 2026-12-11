@@ -59,8 +59,8 @@ class SettingsHeader extends StatelessWidget {
   }
 }
 
-/// Horizontal inset matching `SettingsSection` (glass sections sit further in).
-double _inset(BuildContext context) => context.useGlass ? Insets.xxl : Insets.md;
+/// Horizontal inset matching `SettingsSection` (the page gutter on both platforms).
+double _inset(BuildContext context) => Insets.gutter;
 
 /// Aligns custom (non-tile) blocks with the grouped sections.
 class SettingsInset extends StatelessWidget {
