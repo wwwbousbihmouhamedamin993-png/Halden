@@ -1,0 +1,12 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+
+/// "0.1.0 (1)" for the settings footer; empty while loading or unavailable.
+final appVersionLabelProvider = FutureProvider<String>((ref) async {
+  try {
+    final info = await PackageInfo.fromPlatform();
+    return info.buildNumber.isEmpty ? info.version : '${info.version} (${info.buildNumber})';
+  } on Object {
+    return '';
+  }
+});

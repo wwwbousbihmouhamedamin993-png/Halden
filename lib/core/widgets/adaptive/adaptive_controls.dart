@@ -1,3 +1,4 @@
+import 'package:halden/core/haptics/haptics.dart';
 import 'package:halden/core/theme/app_colors.dart';
 import 'package:halden/core/theme/theme_context.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
@@ -10,6 +11,13 @@ class AdaptiveSwitch extends StatelessWidget {
 
   final bool value;
   final ValueChanged<bool>? onChanged;
+
+  ValueChanged<bool>? get _withHaptic => onChanged == null
+      ? null
+      : (v) {
+          Haptics.toggle();
+          onChanged!(v);
+        };
   final String? semanticLabel;
 
   @override
@@ -17,14 +25,14 @@ class AdaptiveSwitch extends StatelessWidget {
     if (context.useGlass) {
       return GlassSwitch(
         value: value,
-        onChanged: onChanged,
+        onChanged: _withHaptic,
         activeColor: context.colors.brand,
         semanticLabel: semanticLabel,
       );
     }
     return Semantics(
       label: semanticLabel,
-      child: Switch(value: value, onChanged: onChanged),
+      child: Switch(value: value, onChanged: _withHaptic),
     );
   }
 }
@@ -37,6 +45,12 @@ class AdaptiveSegmented extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onChanged;
 
+  void _select(int index) {
+    if (index == selectedIndex) return;
+    Haptics.toggle();
+    onChanged(index);
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -44,7 +58,7 @@ class AdaptiveSegmented extends StatelessWidget {
       return GlassSegmentedControl(
         segments: [for (final l in labels) GlassSegment(label: l)],
         selectedIndex: selectedIndex,
-        onSegmentSelected: onChanged,
+        onSegmentSelected: _select,
         height: 44,
         selectedTextStyle: context.text.labelLarge!.copyWith(color: c.textPrimary),
         unselectedTextStyle: context.text.labelLarge!.copyWith(color: c.textSecondary),
@@ -58,7 +72,7 @@ class AdaptiveSegmented extends StatelessWidget {
           for (var i = 0; i < labels.length; i++) ButtonSegment(value: i, label: Text(labels[i], maxLines: 1)),
         ],
         selected: {selectedIndex},
-        onSelectionChanged: (s) => onChanged(s.first),
+        onSelectionChanged: (s) => _select(s.first),
       ),
     );
   }

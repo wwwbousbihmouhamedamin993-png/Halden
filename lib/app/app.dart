@@ -5,6 +5,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoUiCompatibilityBridge;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:halden/app/router/app_router.dart';
+import 'package:halden/core/haptics/haptics.dart';
 import 'package:halden/core/theme/app_theme.dart';
 import 'package:halden/features/privacy/presentation/privacy_guard.dart';
 import 'package:halden/features/reminders/application/reminder_sync.dart';
@@ -18,6 +19,7 @@ class HaldenApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
     final themeMode = ref.watch(settingsControllerProvider.select((s) => s.themeMode));
+    Haptics.enabled = ref.watch(settingsControllerProvider.select((s) => s.hapticCues));
     // Keeps the scheduled daily reminder in sync with settings.
     ref.watch(reminderSyncProvider);
 

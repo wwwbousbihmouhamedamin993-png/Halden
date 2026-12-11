@@ -1,6 +1,4 @@
-import 'dart:async';
-
-import 'package:flutter/services.dart';
+import 'package:halden/core/haptics/haptics.dart';
 import 'package:halden/core/theme/motion.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -51,7 +49,7 @@ class _PressableState extends State<Pressable> {
         onTap: widget.onTap == null
             ? null
             : () {
-                if (widget.haptic) unawaited(HapticFeedback.selectionClick());
+                if (widget.haptic) Haptics.tap();
                 widget.onTap!();
               },
         onLongPress: widget.onLongPress,

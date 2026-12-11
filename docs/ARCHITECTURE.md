@@ -76,8 +76,9 @@ switcher shield), `reminders` (local notifications), `subscription` (paywall/pla
 
 ```
 /onboarding                       (redirect target until onboarding completes)
-StatefulShell: /today /programme /library /progress /profile
+StatefulShell (4 tabs): /today /programme /library /progress
 Root navigator (no tab bar):
+  /profile                        opened from the avatar, top right of Today
   /exercise/:id                   library detail
   /session/today                  programme session (modal)
   /session/practice/:id?level&length&mode   library practice (modal)

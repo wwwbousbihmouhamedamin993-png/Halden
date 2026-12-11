@@ -10,9 +10,10 @@ abstract final class Routes {
   static const programme = '/programme';
   static const library = '/library';
   static const progress = '/progress';
-  static const profile = '/profile';
 
   // Full-screen flows (root navigator, no tab bar)
+  /// Opened from the avatar in the Today header (top right).
+  static const profile = '/profile';
   static const sessionToday = '/session/today';
   static const checkIn = '/check-in';
   static const day90 = '/day-90';

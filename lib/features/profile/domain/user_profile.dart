@@ -20,7 +20,7 @@ enum AvatarPreset {
 
 /// Personal outcomes picked during onboarding.
 const personalOutcomeOptions = [
-  'Feel calm before sex',
+  'Feel calm and in control',
   'Build reliable stamina',
   'Stronger natural firmness',
   'Consistent 10-min habit',
@@ -37,7 +37,7 @@ class UserProfile {
     this.avatarPreset = AvatarPreset.nordicPine,
     this.goals = const {TrainingGoal.lastLonger, TrainingGoal.strongerErections},
     this.startingLevel = ExerciseLevel.normal,
-    this.priorities = const {'Feel calm before sex', 'Build reliable stamina', 'Consistent 10-min habit'},
+    this.priorities = const {'Feel calm and in control', 'Build reliable stamina', 'Consistent 10-min habit'},
     this.doctorAdvisoryNoted = false,
   });
 

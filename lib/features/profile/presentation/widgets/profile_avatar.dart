@@ -46,6 +46,7 @@ class AvatarView extends StatelessWidget {
             fontWeight: FontWeight.w800,
             fontSize: size * 0.42,
             color: preset.foreground,
+            decoration: TextDecoration.none,
           ),
         ),
       );
@@ -61,12 +62,12 @@ class AvatarView extends StatelessWidget {
       child: Container(
         width: size,
         height: size,
-        padding: ring == null ? null : EdgeInsets.all(size * 0.06),
+        padding: ring == null ? null : EdgeInsets.all(size >= 80 ? 5 : size * 0.06),
         decoration: ring == null
             ? null
             : BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: ring!, width: 1.6),
+                border: Border.all(color: ring!, width: size >= 80 ? 2.5 : 1.6),
               ),
         child: ClipOval(
           child: DecoratedBox(

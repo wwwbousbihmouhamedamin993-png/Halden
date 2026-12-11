@@ -36,9 +36,13 @@ class ProgrammeCalendar {
   }
 
   /// The next check-in day that has not been recorded yet (30, 60, 90, 120…).
+  /// A check-in whose day has passed stays pending until the next one is
+  /// reached, so opening the app on day 32 still offers the day-30 check-in.
   int get nextCheckInDay {
-    var day = ((currentDay + checkInInterval - 1) ~/ checkInInterval) * checkInInterval;
-    if (day == 0) day = checkInInterval;
+    final lastReached = (currentDay ~/ checkInInterval) * checkInInterval;
+    var day = lastReached >= checkInInterval && progress.checkInFor(lastReached) == null
+        ? lastReached
+        : lastReached + checkInInterval;
     while (progress.checkInFor(day) != null) {
       day += checkInInterval;
     }
@@ -48,15 +52,16 @@ class ProgrammeCalendar {
   int get daysUntilNextCheckIn => (nextCheckInDay - currentDay).clamp(0, 1 << 20);
 
   /// A check-in is due when its day has arrived and it is not recorded.
+  /// [daysUntilNextCheckIn] is clamped, so overdue check-ins read as 0.
   bool get checkInDue => daysUntilNextCheckIn == 0;
 
   /// Monday-first flags for the current calendar week: did the user train
   /// (programme or library) on that date?
   List<bool> get weekActivity {
     final today = now.dateOnly;
-    final monday = today.subtract(Duration(days: today.weekday - 1));
+    final monday = DateTime(today.year, today.month, today.day - (today.weekday - 1));
     final trained = {for (final s in progress.sessions) s.completedAt.dateOnly};
-    return [for (var i = 0; i < 7; i++) trained.contains(monday.add(Duration(days: i)))];
+    return [for (var i = 0; i < 7; i++) trained.contains(DateTime(monday.year, monday.month, monday.day + i))];
   }
 
   /// Index (0 = Monday) of today in [weekActivity].
@@ -67,11 +72,11 @@ class ProgrammeCalendar {
   int get streak {
     final trained = {for (final s in progress.sessions) s.completedAt.dateOnly};
     var day = now.dateOnly;
-    if (!trained.contains(day)) day = day.subtract(const Duration(days: 1));
+    if (!trained.contains(day)) day = DateTime(day.year, day.month, day.day - 1);
     var count = 0;
     while (trained.contains(day)) {
       count++;
-      day = day.subtract(const Duration(days: 1));
+      day = DateTime(day.year, day.month, day.day - 1);
     }
     return count;
   }

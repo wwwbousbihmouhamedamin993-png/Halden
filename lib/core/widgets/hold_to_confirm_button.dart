@@ -1,6 +1,4 @@
-import 'dart:async';
-
-import 'package:flutter/services.dart';
+import 'package:halden/core/haptics/haptics.dart';
 import 'package:halden/core/theme/app_spacing.dart';
 import 'package:halden/core/theme/motion.dart';
 import 'package:halden/core/theme/theme_context.dart';
@@ -38,13 +36,13 @@ class _HoldToConfirmButtonState extends State<HoldToConfirmButton> with SingleTi
 
   void _onStatus(AnimationStatus status) {
     if (status == AnimationStatus.completed) {
-      unawaited(HapticFeedback.heavyImpact());
+      Haptics.impact();
       widget.onConfirmed();
     }
   }
 
   void _start() {
-    unawaited(HapticFeedback.lightImpact());
+    Haptics.toggle();
     _controller.forward();
   }
 

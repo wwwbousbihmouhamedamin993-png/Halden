@@ -47,7 +47,8 @@ class TabPage extends StatelessWidget {
     final content = [...slivers, SliverToBoxAdapter(child: SizedBox(height: bottom))];
 
     if (context.useGlass) {
-      return ColoredBox(
+      // Material (not ColoredBox) so text fields and ink work under glass chrome.
+      return Material(
         color: context.colors.background,
         child: CustomScrollView(
           controller: controller,
@@ -229,19 +230,23 @@ class DetailPage extends StatelessWidget {
               : null,
           actions: actions,
         ),
-        body: CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(child: SizedBox(height: top)),
-            if (largeTitle)
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(Insets.gutter, Insets.xs, Insets.gutter, Insets.lg),
-                  child: Semantics(header: true, child: Text(title, style: context.text.headlineMedium)),
+        // GlassScaffold has no Material; text fields and ink need one.
+        body: Material(
+          type: MaterialType.transparency,
+          child: CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(child: SizedBox(height: top)),
+              if (largeTitle)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(Insets.gutter, Insets.xs, Insets.gutter, Insets.lg),
+                    child: Semantics(header: true, child: Text(title, style: context.text.headlineMedium)),
+                  ),
                 ),
-              ),
-            ...slivers,
-            SliverToBoxAdapter(child: SizedBox(height: bottomPad)),
-          ],
+              ...slivers,
+              SliverToBoxAdapter(child: SizedBox(height: bottomPad)),
+            ],
+          ),
         ),
       );
     }

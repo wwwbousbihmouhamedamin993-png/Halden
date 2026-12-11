@@ -62,6 +62,12 @@ button radius 16, chips are pills. One UI on Android: grouped containers radius 
 | `HaldenLottie` | Lottie illustrations (`HaldenAnimation` enum) |
 | adaptive/* | `TabPage`, `DetailPage`, `SettingsSection/Tile`, `AdaptiveSwitch`, `AdaptiveSegmented`, `AdaptiveIconButton`, `showAdaptiveSheet`, `showAdaptiveConfirm` |
 
+## Navigation
+
+Four tabs: Today, Programme, Library, Progress. Profile is not a tab; the user's
+avatar sits top right of Today (the natural place for an account) and pushes the
+profile, which holds the settings gear. This keeps the tab bar uncrowded.
+
 ## Platform chrome
 
 * **iOS** — Liquid Glass for floating chrome only: tab bar, navigation bar, sheets,
@@ -82,6 +88,24 @@ button radius 16, chips are pills. One UI on Android: grouped containers radius 
   `Motion.staggerAt(i)` (non-uniform 0–210 ms).
 * Respect Reduced Motion (`Motion.reduced(context)`): no movement, fades only;
   Lottie freezes on a meaningful frame.
+
+## Haptics (`Haptics`)
+
+Use the meaning, never the motor (`lib/core/haptics/haptics.dart`). All of it is off when
+the user disables "Haptic cues".
+
+| Call | When |
+| --- | --- |
+| `tap` | Custom tappables (built into `Pressable`), tab changes |
+| `toggle` | Switches, segmented controls, favourites, choosing an option or rating |
+| `step` | Advancing a flow: next onboarding step, next/previous exercise |
+| `phase` | Guided timer changes between hold, relax and rest |
+| `impact` | Weighty moments: start a session, hold-to-confirm fires |
+| `success` | Something finished: session, check-in, purchase, unlock, profile saved |
+| `warning` | A destructive confirmation appears |
+
+Keep them rare enough to stay meaningful: no haptics on scroll, on page load, or on every
+timer tick (only the last three seconds of a hold).
 
 ## Illustrations
 
